@@ -1,0 +1,122 @@
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   DanzXD
+  </title>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <style>
+    #backgroundVideo, #backgroundImage {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: -1;
+    }
+  </style>
+ </head>
+ <body class="min-h-screen flex flex-col items-center pt-16 px-6 relative overflow-hidden" id="body">
+  <!-- Background image or video container -->
+  <img alt="Background image" id="backgroundImage" class="hidden" />
+  <video autoplay muted loop playsinline id="backgroundVideo" class="hidden"></video>
+
+  <a href="#" id="profileLink" target="_blank" rel="noopener noreferrer" class="block z-10">
+   <img alt="Anime girl with white hair and red eyes holding a black cat, sitting indoors" class="w-24 h-24 rounded-full object-cover" height="100" id="profileImage" src="https://storage.googleapis.com/a1aa/image/abc566b7-0ba5-4fb1-1831-fbba9e6ec0ed.jpg" width="100"/>
+  </a>
+  <h1 class="text-white text-xl mt-4 font-sans z-10">
+   DanzXD
+  </h1>
+  <div class="flex space-x-8 mt-4 text-white text-2xl z-10">
+   <a href="#" id="whatsappIcon" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="cursor-pointer">
+    <i class="fab fa-whatsapp">
+    </i>
+   </a>
+   <a href="#" id="tiktokIcon" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="cursor-pointer">
+    <i class="fab fa-tiktok">
+    </i>
+   </a>
+   <a href="#" id="instagramIcon" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="cursor-pointer">
+    <i class="fab fa-instagram">
+    </i>
+   </a>
+  </div>
+  <div class="w-full max-w-md mt-8 space-y-4 z-10">
+   <a href="#" id="whatsappBtn" target="_blank" rel="noopener noreferrer" class="block w-full bg-gray-800 bg-opacity-80 text-white rounded-full py-3 px-6 flex justify-center items-center text-base font-sans">
+    WhatsApp
+    <i class="fas fa-ellipsis-v ml-auto">
+    </i>
+   </a>
+   <a href="#" id="tiktokBtn" target="_blank" rel="noopener noreferrer" class="block w-full bg-gray-800 bg-opacity-80 text-white rounded-full py-3 px-6 flex justify-center items-center text-base font-sans">
+    TikTok
+    <i class="fas fa-ellipsis-v ml-auto">
+    </i>
+   </a>
+   <a href="#" id="instagramBtn" target="_blank" rel="noopener noreferrer" class="block w-full bg-gray-800 bg-opacity-80 text-white rounded-full py-3 px-6 flex justify-center items-center text-base font-sans">
+    Instagram
+    <i class="fas fa-ellipsis-v ml-auto">
+    </i>
+   </a>
+  </div>
+
+  <script>
+    // Configuration: change these values to update links, profile image, and background
+    const config = {
+      whatsappNumber: "+6282340554033", // Use international format without + or 00
+      tiktokUrl: "https://www.tiktok.com/@danisx7_",
+      instagramUrl: "https://www.instagram.com/danzxd_",
+      profileImageUrl: "https://files.catbox.moe/saib2w.jpg",
+      profileLinkUrl: "https://www.instagram.com/danzxd_", // link when clicking profile image
+
+      // Background config: set either imageUrl or videoUrl (leave the other empty)
+      backgroundImageUrl: "https://files.catbox.moe/gc0164.jpg", // example image link
+      backgroundVideoUrl: "" // example: "https://www.w3schools.com/html/mov_bbb.mp4"
+    };
+
+    // Set profile image and link
+    const profileImage = document.getElementById("profileImage");
+    profileImage.src = config.profileImageUrl;
+    document.getElementById("profileLink").href = config.profileLinkUrl;
+
+    // WhatsApp URL format: https://wa.me/<number>
+    const whatsappLink = `https://wa.me/${config.whatsappNumber}`;
+
+    // Set WhatsApp links
+    document.getElementById("whatsappIcon").href = whatsappLink;
+    document.getElementById("whatsappBtn").href = whatsappLink;
+
+    // Set TikTok links
+    document.getElementById("tiktokIcon").href = config.tiktokUrl;
+    document.getElementById("tiktokBtn").href = config.tiktokUrl;
+
+    // Set Instagram links
+    document.getElementById("instagramIcon").href = config.instagramUrl;
+    document.getElementById("instagramBtn").href = config.instagramUrl;
+
+    // Background logic
+    const bgImage = document.getElementById("backgroundImage");
+    const bgVideo = document.getElementById("backgroundVideo");
+
+    if (config.backgroundVideoUrl) {
+      // Show video background
+      bgVideo.src = config.backgroundVideoUrl;
+      bgVideo.classList.remove("hidden");
+      bgImage.classList.add("hidden");
+    } else if (config.backgroundImageUrl) {
+      // Show image background
+      bgImage.src = config.backgroundImageUrl;
+      bgImage.classList.remove("hidden");
+      bgVideo.classList.add("hidden");
+    } else {
+      // No background, fallback to black
+      bgImage.classList.add("hidden");
+      bgVideo.classList.add("hidden");
+      document.body.style.backgroundColor = "#000000";
+    }
+  </script>
+ </body>
+</html>
